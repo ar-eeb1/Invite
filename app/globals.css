@@ -1,22 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --font-script: 'Great Vibes', cursive;
+  --font-cursive: 'Allura', cursive;
+  --font-handwriting: 'Alex Brush', cursive;
+  --font-pinyon: 'Pinyon Script', cursive;
+  --font-cinzel: 'Cinzel', serif;
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-playfair: 'Playfair Display', serif;
+}
+
+/* Beautiful Joining / Cursive Handwriting fonts */
+.font-script {
+  font-family: 'Great Vibes', 'Allura', 'Alex Brush', cursive, 'Brush Script MT', 'Segoe Script', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-cursive {
+  font-family: 'Allura', 'Great Vibes', cursive, 'Brush Script MT', sans-serif;
+}
+
+.font-handwriting {
+  font-family: 'Alex Brush', cursive, 'Brush Script MT', sans-serif;
+}
+
+.font-pinyon {
+  font-family: 'Pinyon Script', cursive, Georgia, serif;
+}
+
+/* Luxury Wedding Serif Fonts */
+.font-cinzel {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', Georgia, serif;
+}
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
