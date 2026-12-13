@@ -3,9 +3,12 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import CardExporter from '@/components/CardExporter';
+import {
+  ENGAGEMENT_BACKGROUND_IMAGE,
+  GRADUATION_BACKGROUND_IMAGE,
+  WEDDING_BACKGROUND_IMAGE,
+} from '@/lib/constants';
 
-const BG_IMAGE =
-  '/templates/engagement-bg.jpg';
 const FALLBACK_IMAGE = '/templates/template-sm.jpg';
 
 export default function FloralEngagementTemplate({
@@ -13,14 +16,13 @@ export default function FloralEngagementTemplate({
   guest,
   isPreview = false,
 }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState(0);
   const [copied, setCopied] = useState(false);
 
   if (!invitation) return null;
 
   const {
     _id,
-    eventType = 'Engagement',
     brideName,
     groomName,
     hostName,
@@ -46,11 +48,11 @@ export default function FloralEngagementTemplate({
     : '';
 
   const handleOpen = () => {
-    setIsOpen(true);
+    setActiveSection(1);
   };
 
   const handleClose = () => {
-    setIsOpen(false);
+    setActiveSection(0);
   };
 
   const handleCopyLink = () => {
@@ -65,7 +67,7 @@ export default function FloralEngagementTemplate({
 
   return (
     <div className="w-full flex flex-col items-center">
-      {/* Engagement Card Frame (Aspect 9:16) */}
+      {/* Three-section invitation frame (Aspect 9:16) */}
       <div
         id="invitation-card"
         className="relative w-full max-w-[420px] aspect-[9/16] overflow-hidden rounded-2xl shadow-2xl border border-stone-200/80 bg-stone-100"
@@ -73,31 +75,56 @@ export default function FloralEngagementTemplate({
         {/* Background Artwork */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={BG_IMAGE}
-          alt={`${eventType || 'Engagement'} Invitation Background`}
-          className="absolute inset-0 w-full h-full object-fill pointer-events-none z-0"
+          src={WEDDING_BACKGROUND_IMAGE}
+          alt="Wedding invitation background"
+          className={`absolute inset-0 z-0 h-full w-full object-fill transition-opacity duration-700 ease-in-out ${
+            activeSection === 0 ? 'opacity-100' : 'opacity-0'
+          }`}
+          onError={(e) => {
+            e.currentTarget.src = FALLBACK_IMAGE;
+          }}
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={GRADUATION_BACKGROUND_IMAGE}
+          alt="Graduation and engagement invitation background"
+          className={`absolute inset-0 z-0 h-full w-full object-fill transition-opacity duration-700 ease-in-out ${
+            activeSection === 1 ? 'opacity-100' : 'opacity-0'
+          }`}
+          onError={(e) => {
+            e.currentTarget.src = FALLBACK_IMAGE;
+          }}
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={ENGAGEMENT_BACKGROUND_IMAGE}
+          alt="Engagement invitation background"
+          className={`absolute inset-0 z-0 h-full w-full object-fill transition-opacity duration-700 ease-in-out ${
+            activeSection === 2 ? 'opacity-100' : 'opacity-0'
+          }`}
           onError={(e) => {
             e.currentTarget.src = FALLBACK_IMAGE;
           }}
         />
 
         {/* ------------------------------------------------------------- */}
-        {/* PAGE 1: COVER PAGE (Envelope view with big heading)           */}
+        {/* SECTION 1: WEDDING COVER                                     */}
         {/* Smooth GPU-accelerated cross-fade out on open                */}
         {/* ------------------------------------------------------------- */}
         <div
-          className={`absolute top-[17%] left-[10%] right-[10%] bottom-[23%] z-10 flex flex-col items-center justify-between text-center px-2 py-4 transition-all duration-700 ease-in-out ${isOpen
+          className={`absolute top-[13%] left-[10%] right-[10%] bottom-[35%] z-10 flex flex-col items-center justify-between text-center px-2 py-4 transition-all duration-700 ease-in-out ${activeSection !== 0
               ? 'opacity-0 scale-95 pointer-events-none -translate-y-3'
               : 'opacity-100 scale-100 pointer-events-auto translate-y-0'
             }`}
         >
           {/* Top Badge */}
           <div className="space-y-1">
-          
+            <p className="font-cinzel text-[9px] font-bold tracking-[0.2em] text-[#735b3c]">
+              01 / 03
+            </p>
 
-            {/* Big Heading: "Invitation Card" */}
-            <h1 className="font-cinzel text-2xl sm:text-[28px] font-bold tracking-[0.16em] text-[#221c19] uppercase leading-tight mt-6">
-              Invitation Card
+            <h1 className="font-cinzel text-xl sm:text-2xl font-bold tracking-[0.12em] text-[#5b3e1b] uppercase leading-tight mt-6">
+              A Celebration of Love
             </h1>
 
             <div className="mx-auto flex items-center justify-center gap-1.5 text-[#8f7d71] text-xs pt-0.5">
@@ -105,6 +132,9 @@ export default function FloralEngagementTemplate({
               <span className="h-px w-10 bg-[#8f7d71]/40" />
               <span>❦</span>
             </div>
+            <p className="font-cormorant text-sm sm:text-base italic font-semibold text-[#6d5740]">
+              Two milestones, one unforgettable evening
+            </p>
           </div>
 
           {/* Middle: Family Name & Show Text */}
@@ -143,48 +173,100 @@ export default function FloralEngagementTemplate({
                 </svg>
               </div>
 
-              <span className="font-cinzel text-xs font-bold tracking-[0.2em] text-[#221c19] uppercase underline underline-offset-4 group-hover:text-black transition-colors">
-                Tap To Show Card
+              <span className="font-cinzel text-xs font-bold tracking-[0.2em] text-[#5b3e1b] uppercase underline underline-offset-4 group-hover:text-black transition-colors">
+                Open Invitation
               </span>
             </button>
           </div>
         </div>
 
         {/* Full clickable touch target for cover when closed */}
-        {!isOpen && (
+        {activeSection === 0 && (
           <button
             type="button"
             onClick={handleOpen}
-            aria-label={`Open ${eventType || 'Engagement'} invitation`}
+            aria-label="Open invitation and view graduation announcement"
             className="absolute inset-0 z-20 block h-full w-full cursor-pointer touch-manipulation border-0 bg-transparent p-0"
           />
         )}
 
+        <div
+          aria-hidden={activeSection !== 1}
+          className={`absolute inset-0 z-10 transition-all duration-700 ease-in-out ${
+            activeSection === 1
+              ? 'opacity-100 scale-100 pointer-events-auto translate-y-0'
+              : 'opacity-0 scale-95 pointer-events-none translate-y-3'
+          }`}
+        >
+          <div className="absolute inset-x-[8%] top-[5%] flex items-center justify-between">
+              <button
+                type="button"
+                onClick={handleClose}
+                className="rounded-full border border-[#9d7a3d]/30 bg-white/80 px-3 py-1.5 font-cinzel text-[9px] font-bold uppercase tracking-wider text-[#5b3e1b] shadow-sm backdrop-blur-sm"
+              >
+                ← Cover
+              </button>
+              <span className="font-cinzel text-[9px] font-bold tracking-[0.2em] text-[#735b3c]">
+                02 / 03
+              </span>
+          </div>
+
+          <div className="absolute inset-x-[8%] top-[15%] rounded-2xl border border-[#b99450]/40 bg-[#fffaf0]/85 px-4 py-4 text-center shadow-lg backdrop-blur-[2px] sm:px-6 sm:py-5">
+              <p className="font-cinzel text-[10px] font-bold uppercase tracking-[0.2em] text-[#846532]">
+                The Cap & Gown Moment
+              </p>
+              <h2 className="mt-2 font-script text-5xl font-bold leading-tight text-[#3d3024] sm:text-6xl">
+                {groomName || 'Areeb'}
+              </h2>
+              <p className="mx-auto mt-2 max-w-[19rem] font-cormorant text-base font-semibold leading-snug text-[#514332] sm:text-lg">
+                has graduated and would love to celebrate this special
+                milestone with you!
+              </p>
+              <div className="mx-auto my-3 flex items-center justify-center gap-2 text-[#a27a34]">
+                <span className="h-px w-8 bg-[#a27a34]/50" />
+                <span aria-hidden="true">✦</span>
+                <span className="h-px w-8 bg-[#a27a34]/50" />
+              </div>
+              <p className="inline-flex rounded-full border border-[#9d7a3d]/35 bg-[#f5ecd8]/90 px-4 py-1.5 font-cinzel text-[11px] font-bold uppercase tracking-[0.12em] text-[#684a20] sm:text-xs">
+                Degree&apos;d &amp; Ring&apos;d.
+              </p>
+              <button
+                type="button"
+                onClick={() => setActiveSection(2)}
+                className="mx-auto mt-4 flex items-center gap-2 rounded-full bg-[#72532c] px-4 py-2 font-cinzel text-[9px] font-bold uppercase tracking-[0.14em] text-white shadow-md transition hover:bg-[#5a4023]"
+              >
+                Engagement announcement <span aria-hidden="true">→</span>
+              </button>
+          </div>
+        </div>
+
         {/* ------------------------------------------------------------- */}
-        {/* PAGE 2: ACTUAL CARD REVEALED (Full details visible)           */}
-        {/* Smooth GPU-accelerated bloom & cross-fade in                 */}
+        {/* SECTION 3: ENGAGEMENT ANNOUNCEMENT                            */}
         {/* ------------------------------------------------------------- */}
         <div
-          className={`absolute top-[17%] left-[10%] right-[10%] bottom-[23%] z-10 flex flex-col items-center justify-between text-center px-2 py-2 transition-all duration-700 ease-in-out ${isOpen
+          className={`absolute top-[12%] left-[10%] right-[10%] bottom-[33%] z-10 flex flex-col items-center justify-between text-center px-2 py-2 transition-all duration-700 ease-in-out ${activeSection === 2
               ? 'opacity-100 scale-100 pointer-events-auto translate-y-0 delay-150'
               : 'opacity-0 scale-95 pointer-events-none translate-y-3'
             }`}
         >
           {/* Top Flip/Back control */}
-          <div className="w-full flex justify-end">
+          <div className="w-full flex items-center justify-between">
+            <span className="font-cinzel text-[9px] font-bold tracking-[0.2em] text-[#735b3c]">
+              03 / 03
+            </span>
             <button
               type="button"
-              onClick={handleClose}
+              onClick={() => setActiveSection(1)}
               className="inline-flex items-center gap-1 text-[10px] font-cinzel font-bold text-[#7a6456] hover:text-black uppercase tracking-wider p-1 cursor-pointer bg-white/70 rounded-md px-2 border border-stone-200/60 shadow-2xs hover:bg-white transition"
             >
-              <span>↩ Cover</span>
+              <span>↩ Graduation</span>
             </button>
           </div>
 
           {/* Tagline & Host */}
           <div className="space-y-0.5">
             <p className="font-cinzel text-[11px] font-bold tracking-[0.26em] text-[#5c4a3f] uppercase">
-              {eventType || 'Engagement Invitation'}
+              Engagement Celebration
             </p>
 
             <p className="font-cormorant text-xs sm:text-sm italic font-semibold text-[#3b312b] leading-tight">
@@ -219,7 +301,7 @@ export default function FloralEngagementTemplate({
           <div className="flex items-center justify-center gap-2 text-[#8f7d71] text-xs">
             <span>❧</span>
             <span className="h-px w-12 bg-[#8f7d71]/50" />
-            <span>❦</span>
+            <span>❧</span>
           </div>
 
           {/* Date & Time */}
@@ -241,7 +323,7 @@ export default function FloralEngagementTemplate({
             <div className="max-w-[96%] text-center">
               {venueName && (
                 <p className="font-cinzel text-xs sm:text-[13px] font-bold text-[#1a1715] tracking-wide leading-tight">
-                  📍 {venueName}
+                  {venueName}
                 </p>
               )}
               {venueAddress && (

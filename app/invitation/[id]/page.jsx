@@ -40,8 +40,8 @@ export async function generateMetadata({ params, searchParams }) {
 
   // Personalized title when sent to a specific guest/family
   const title = guest?.familyName
-    ? `💌 Invitation for ${guest.familyName} — ${couple}'s ${eventName}`
-    : `💌 ${couple} — ${eventName}`;
+    ? `Invitation for ${guest.familyName} — ${couple}'s ${eventName}`
+    : `${couple} — ${eventName}`;
 
   const description =
     invitation.customMessage ||
@@ -55,8 +55,8 @@ export async function generateMetadata({ params, searchParams }) {
   const previewImage =
     invitation.eventType === 'Engagement' ||
     ['engagement', 'engagement-floral', 'wedding-floral'].includes(invitation.template)
-      ? 'https://res.cloudinary.com/dliahmplq/image/upload/v1795374575/download_1_n09yid.jpg'
-      : 'https://res.cloudinary.com/dliahmplq/image/upload/v1795374937/S_M_1_weuzuw.jpg';
+      ? 'https://res.cloudinary.com/dliahmplq/image/upload/v1797188664/Pastel_Graduation_Engagement_Invitation_Template_yzqyuh.png'
+      : 'https://res.cloudinary.com/dliahmplq/image/upload/v1797188664/Pastel_Graduation_Engagement_Invitation_Template_yzqyuh.png';
 
   return {
     title,
@@ -110,6 +110,7 @@ export default async function InvitationPage({ params, searchParams }) {
   const serialized = {
     ...invitation,
     _id: invitation._id.toString(),
+    ownerId: invitation.ownerId?.toString() ?? null,
     eventDate: invitation.eventDate ? invitation.eventDate.toISOString() : null,
     createdAt: invitation.createdAt ? invitation.createdAt.toISOString() : null,
     updatedAt: invitation.updatedAt ? invitation.updatedAt.toISOString() : null,

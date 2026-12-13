@@ -156,13 +156,13 @@ export default function Home({ email }) {
                       <div>
                         {/* Date & Venue */}
                         <div className="flex items-center gap-1.5 text-xs font-medium text-neutral-700">
-                          <span>📅 {new Date(inv.eventDate).toLocaleDateString()}</span>
+                          <span>{new Date(inv.eventDate).toLocaleDateString()}</span>
                           {inv.eventTime && <span>• {inv.eventTime}</span>}
                         </div>
 
                         {inv.venueName && (
                           <p className="text-xs text-neutral-500 mt-1.5 truncate">
-                            📍 {inv.venueName}
+                            {inv.venueName}
                           </p>
                         )}
 

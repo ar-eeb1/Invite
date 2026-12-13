@@ -21,7 +21,7 @@ export const metadata = {
       "Create, personalize, and share digital invitation cards with live guest tracking.",
     images: [
       {
-        url: "https://res.cloudinary.com/dliahmplq/image/upload/v1795374937/S_M_1_weuzuw.jpg",
+        url: "https://res.cloudinary.com/dliahmplq/image/upload/v1797188664/Pastel_Graduation_Engagement_Invitation_Template_yzqyuh.png",
         width: 576,
         height: 1024,
         alt: "Wedding Invitation Card Preview",
@@ -35,7 +35,7 @@ export const metadata = {
     description:
       "Create, personalize, and share digital invitation cards with live guest tracking.",
     images: [
-      "https://res.cloudinary.com/dliahmplq/image/upload/v1795374937/S_M_1_weuzuw.jpg",
+      "https://res.cloudinary.com/dliahmplq/image/upload/v1797188664/Pastel_Graduation_Engagement_Invitation_Template_yzqyuh.png",
     ],
   },
 };
