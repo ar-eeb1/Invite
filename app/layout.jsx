@@ -21,7 +21,7 @@ export const metadata = {
       "Create, personalize, and share digital invitation cards with live guest tracking.",
     images: [
       {
-        url: "https://res.cloudinary.com/dliahmplq/image/upload/v1797188664/Pastel_Graduation_Engagement_Invitation_Template_yzqyuh.png",
+        url: "https://res.cloudinary.com/dliahmplq/image/upload/v1797190216/Elegant_Mughal_Garden_Wedding_Invitation_lmk8tk.png",
         width: 576,
         height: 1024,
         alt: "Wedding Invitation Card Preview",
