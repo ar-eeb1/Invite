@@ -36,7 +36,8 @@ export default function FloralEngagementTemplate({
   } = invitation;
 
   const guestFamilyName = guest?.familyName || 'Mr and Mrs Saleem';
-  const guestShowText = guest?.showText || 'With Family';
+  // const guestShowText = guest?.showText || '~';
+  const guestShowText = guest?.showText;
 
   const formattedDate = eventDate
     ? new Date(eventDate).toLocaleDateString('en-US', {
@@ -145,9 +146,11 @@ export default function FloralEngagementTemplate({
             <h2 className="font-script text-3xl sm:text-4xl text-[#1a1715] leading-tight font-bold">
               {guestFamilyName}
             </h2>
-            <p className="font-cinzel text-[11px] sm:text-xs font-bold tracking-wider text-[#6e5546] pt-0.5">
-              ({guestShowText})
-            </p>
+           {guestShowText && guestShowText !== 'none' && (
+  <p className="font-cinzel text-[11px] sm:text-xs font-bold tracking-wider text-[#6e5546] pt-0.5">
+    ({guestShowText})
+  </p>
+)}
           </div>
 
           {/* Bottom: "Tap to Show Card" Button */}
