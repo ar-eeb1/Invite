@@ -1,5 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import { WEDDING_BACKGROUND_IMAGE } from "@/lib/constants";
+import {
+  getSocialPreviewImage,
+  WEDDING_BACKGROUND_IMAGE,
+} from "@/lib/constants";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,9 +25,9 @@ export const metadata = {
       "Personalized and digital invitation card for you.",
     images: [
       {
-        url: WEDDING_BACKGROUND_IMAGE,
-        width: 576,
-        height: 1024,
+        url: getSocialPreviewImage(WEDDING_BACKGROUND_IMAGE),
+        width: 1200,
+        height: 630,
         alt: "Invitation Card Preview",
       },
     ],
@@ -35,7 +38,7 @@ export const metadata = {
     title: "Graduation & Engagement Cards",
     description:
       "Create, personalize, and share digital invitation cards with live guest tracking.",
-    images: [WEDDING_BACKGROUND_IMAGE],
+    images: [getSocialPreviewImage(WEDDING_BACKGROUND_IMAGE)],
   },
 };
 

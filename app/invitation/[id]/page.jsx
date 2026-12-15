@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import {
   ENGAGEMENT_BACKGROUND_IMAGE,
+  getSocialPreviewImage,
   WEDDING_BACKGROUND_IMAGE,
 } from '@/lib/constants';
 
@@ -56,11 +57,12 @@ export async function generateMetadata({ params, searchParams }) {
     }. Tap to open invitation card.`;
 
   // High-resolution preview image for WhatsApp, iMessage, Facebook, Twitter, Telegram
-  const previewImage =
+  const previewImage = getSocialPreviewImage(
     invitation.eventType === 'Engagement' ||
     invitation.template === 'engagement-floral'
       ? ENGAGEMENT_BACKGROUND_IMAGE
-      : WEDDING_BACKGROUND_IMAGE;
+      : WEDDING_BACKGROUND_IMAGE,
+  );
 
   return {
     title,
@@ -73,8 +75,8 @@ export async function generateMetadata({ params, searchParams }) {
       images: [
         {
           url: previewImage,
-          width: 576,
-          height: 1024,
+          width: 1200,
+          height: 630,
           alt: `${couple} Invitation Card`,
         },
       ],
