@@ -35,7 +35,7 @@ import CardExporter from '@/components/CardExporter';
 
 const PRESET_SHOW_OPTIONS = [
   'With Family',
-  '',
+  'none',
   '2 Persons',
   '3 Persons',
   '4 Persons',
