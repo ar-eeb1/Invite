@@ -280,6 +280,13 @@ export default function FloralEngagementTemplate({
               request the honor of your presence
             </p>
           </div>
+          
+          {/* Custom Message */}
+          {customMessage && (
+            <p className="font-cormorant text-[10px] sm:text-[11px] italic font-medium text-[#4a3e37] max-w-[90%] line-clamp-2 leading-tight">
+              &ldquo;{customMessage}&rdquo;
+            </p>
+          )}
 
           {/* Couple Names in Elegant Joining Handwriting */}
           <div className="my-1 w-full">
@@ -361,12 +368,6 @@ export default function FloralEngagementTemplate({
             )}
           </div>
 
-          {/* Custom Message */}
-          {customMessage && (
-            <p className="font-cormorant text-[10px] sm:text-[11px] italic font-medium text-[#4a3e37] max-w-[90%] line-clamp-2 leading-tight">
-              &ldquo;{customMessage}&rdquo;
-            </p>
-          )}
         </div>
       </div>
 
