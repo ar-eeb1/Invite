@@ -36,7 +36,7 @@ export default function FloralEngagementTemplate({
   } = invitation;
 
   const guestFamilyName = guest?.familyName || 'Mr and Mrs Saleem';
-  const guestShowText = guest?.showText || '';
+  const guestShowText = guest?.showText || '~';
 
   const formattedDate = eventDate
     ? new Date(eventDate).toLocaleDateString('en-US', {
