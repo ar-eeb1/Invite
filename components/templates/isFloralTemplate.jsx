@@ -78,9 +78,8 @@ export default function FloralEngagementTemplate({
         <img
           src={WEDDING_BACKGROUND_IMAGE}
           alt="Wedding invitation background"
-          className={`absolute inset-0 z-0 h-full w-full object-fill transition-opacity duration-700 ease-in-out ${
-            activeSection === 0 ? 'opacity-100' : 'opacity-0'
-          }`}
+          className={`absolute inset-0 z-0 h-full w-full object-fill transition-opacity duration-700 ease-in-out ${activeSection === 0 ? 'opacity-100' : 'opacity-0'
+            }`}
           onError={(e) => {
             e.currentTarget.src = FALLBACK_IMAGE;
           }}
@@ -89,9 +88,8 @@ export default function FloralEngagementTemplate({
         <img
           src={GRADUATION_BACKGROUND_IMAGE}
           alt="Graduation and engagement invitation background"
-          className={`absolute inset-0 z-0 h-full w-full object-fill transition-opacity duration-700 ease-in-out ${
-            activeSection === 1 ? 'opacity-100' : 'opacity-0'
-          }`}
+          className={`absolute inset-0 z-0 h-full w-full object-fill transition-opacity duration-700 ease-in-out ${activeSection === 1 ? 'opacity-100' : 'opacity-0'
+            }`}
           onError={(e) => {
             e.currentTarget.src = FALLBACK_IMAGE;
           }}
@@ -100,9 +98,8 @@ export default function FloralEngagementTemplate({
         <img
           src={ENGAGEMENT_BACKGROUND_IMAGE}
           alt="Engagement invitation background"
-          className={`absolute inset-0 z-0 h-full w-full object-fill transition-opacity duration-700 ease-in-out ${
-            activeSection === 2 ? 'opacity-100' : 'opacity-0'
-          }`}
+          className={`absolute inset-0 z-0 h-full w-full object-fill transition-opacity duration-700 ease-in-out ${activeSection === 2 ? 'opacity-100' : 'opacity-0'
+            }`}
           onError={(e) => {
             e.currentTarget.src = FALLBACK_IMAGE;
           }}
@@ -114,8 +111,8 @@ export default function FloralEngagementTemplate({
         {/* ------------------------------------------------------------- */}
         <div
           className={`absolute top-[13%] left-[10%] right-[10%] bottom-[35%] z-10 flex flex-col items-center justify-between text-center px-2 py-4 transition-all duration-700 ease-in-out ${activeSection !== 0
-              ? 'opacity-0 scale-95 pointer-events-none -translate-y-3'
-              : 'opacity-100 scale-100 pointer-events-auto translate-y-0'
+            ? 'opacity-0 scale-95 pointer-events-none -translate-y-3'
+            : 'opacity-100 scale-100 pointer-events-auto translate-y-0'
             }`}
         >
           {/* Top Badge */}
@@ -146,11 +143,11 @@ export default function FloralEngagementTemplate({
             <h2 className="font-script text-3xl sm:text-4xl text-[#1a1715] leading-tight font-bold">
               {guestFamilyName}
             </h2>
-           {guestShowText && guestShowText !== 'none' && (
-  <p className="font-cinzel text-[11px] sm:text-xs font-bold tracking-wider text-[#6e5546] pt-0.5">
-    ({guestShowText})
-  </p>
-)}
+            {guestShowText && guestShowText !== 'none' && (
+              <p className="font-cinzel text-[11px] sm:text-xs font-bold tracking-wider text-[#6e5546] pt-0.5">
+                ({guestShowText})
+              </p>
+            )}
           </div>
 
           {/* Bottom: "Tap to Show Card" Button */}
@@ -195,51 +192,50 @@ export default function FloralEngagementTemplate({
 
         <div
           aria-hidden={activeSection !== 1}
-          className={`absolute inset-0 z-10 transition-all duration-700 ease-in-out ${
-            activeSection === 1
+          className={`absolute inset-0 z-10 transition-all duration-700 ease-in-out ${activeSection === 1
               ? 'opacity-100 scale-100 pointer-events-auto translate-y-0'
               : 'opacity-0 scale-95 pointer-events-none translate-y-3'
-          }`}
+            }`}
         >
           <div className="absolute inset-x-[8%] top-[5%] flex items-center justify-between">
-              <button
-                type="button"
-                onClick={handleClose}
-                className="rounded-full border border-[#9d7a3d]/30 bg-white/80 px-3 py-1.5 font-cinzel text-[9px] font-bold uppercase tracking-wider text-[#5b3e1b] shadow-sm backdrop-blur-sm"
-              >
-                ← Cover
-              </button>
-              <span className="font-cinzel text-[9px] font-bold tracking-[0.2em] text-[#735b3c]">
-                02 / 03
-              </span>
+            <button
+              type="button"
+              onClick={handleClose}
+              className="rounded-full border border-[#9d7a3d]/30 bg-white/80 px-3 py-1.5 font-cinzel text-[9px] font-bold uppercase tracking-wider text-[#5b3e1b] shadow-sm backdrop-blur-sm"
+            >
+              ← Cover
+            </button>
+            <span className="font-cinzel text-[9px] font-bold tracking-[0.2em] text-[#735b3c]">
+              02 / 03
+            </span>
           </div>
 
           <div className="absolute inset-x-[8%] top-[15%] rounded-2xl border border-[#b99450]/40 bg-[#fffaf0]/85 px-4 py-4 text-center shadow-lg backdrop-blur-[2px] sm:px-6 sm:py-5">
-              <p className="font-cinzel text-[10px] font-bold uppercase tracking-[0.2em] text-[#846532]">
-                The Cap & Gown Moment
-              </p>
-              <h2 className="mt-2 font-script text-5xl font-bold leading-tight text-[#3d3024] sm:text-6xl">
-                {groomName || 'Areeb'}
-              </h2>
-              <p className="mx-auto mt-2 max-w-[19rem] font-cormorant text-base font-semibold leading-snug text-[#514332] sm:text-lg">
-                has graduated and would love to celebrate this special
-                milestone with you!
-              </p>
-              <div className="mx-auto my-3 flex items-center justify-center gap-2 text-[#a27a34]">
-                <span className="h-px w-8 bg-[#a27a34]/50" />
-                <span aria-hidden="true">✦</span>
-                <span className="h-px w-8 bg-[#a27a34]/50" />
-              </div>
-              <p className="inline-flex rounded-full border border-[#9d7a3d]/35 bg-[#f5ecd8]/90 px-4 py-1.5 font-cinzel text-[11px] font-bold uppercase tracking-[0.12em] text-[#684a20] sm:text-xs">
-                Degree&apos;d &amp; Ring&apos;d.
-              </p>
-              <button
-                type="button"
-                onClick={() => setActiveSection(2)}
-                className="mx-auto mt-4 flex items-center gap-2 rounded-full bg-[#72532c] px-4 py-2 font-cinzel text-[9px] font-bold uppercase tracking-[0.14em] text-white shadow-md transition hover:bg-[#5a4023]"
-              >
-                Engagement announcement <span aria-hidden="true">→</span>
-              </button>
+            <p className="font-cinzel text-[10px] font-bold uppercase tracking-[0.2em] text-[#846532]">
+              The Cap & Gown Moment
+            </p>
+            <h2 className="mt-2 font-script text-5xl font-bold leading-tight text-[#3d3024] sm:text-6xl">
+              {groomName || 'Areeb'}
+            </h2>
+            <p className="mx-auto mt-2 max-w-[19rem] font-cormorant text-base font-semibold leading-snug text-[#514332] sm:text-lg">
+              has graduated and would love to celebrate this special
+              milestone with you!
+            </p>
+            <div className="mx-auto my-3 flex items-center justify-center gap-2 text-[#a27a34]">
+              <span className="h-px w-8 bg-[#a27a34]/50" />
+              <span aria-hidden="true">✦</span>
+              <span className="h-px w-8 bg-[#a27a34]/50" />
+            </div>
+            <p className="inline-flex rounded-full border border-[#9d7a3d]/35 bg-[#f5ecd8]/90 px-4 py-1.5 font-cinzel text-[11px] font-bold uppercase tracking-[0.12em] text-[#684a20] sm:text-xs">
+              Degree&apos;d &amp; Ring&apos;d.
+            </p>
+            <button
+              type="button"
+              onClick={() => setActiveSection(2)}
+              className="mx-auto mt-4 flex items-center gap-2 rounded-full bg-[#72532c] px-4 py-2 font-cinzel text-[9px] font-bold uppercase tracking-[0.14em] text-white shadow-md transition hover:bg-[#5a4023]"
+            >
+              Engagement announcement <span aria-hidden="true">→</span>
+            </button>
           </div>
         </div>
 
@@ -248,8 +244,8 @@ export default function FloralEngagementTemplate({
         {/* ------------------------------------------------------------- */}
         <div
           className={`absolute top-[12%] left-[10%] right-[10%] bottom-[33%] z-10 flex flex-col items-center justify-between text-center px-2 py-2 transition-all duration-700 ease-in-out ${activeSection === 2
-              ? 'opacity-100 scale-100 pointer-events-auto translate-y-0 delay-150'
-              : 'opacity-0 scale-95 pointer-events-none translate-y-3'
+            ? 'opacity-100 scale-100 pointer-events-auto translate-y-0 delay-150'
+            : 'opacity-0 scale-95 pointer-events-none translate-y-3'
             }`}
         >
           {/* Top Flip/Back control */}
@@ -267,7 +263,7 @@ export default function FloralEngagementTemplate({
           </div>
 
           {/* Tagline & Host */}
-          <div className="space-y-0.5">
+          {/* <div className="space-y-0.5">
             <p className="font-cinzel text-[11px] font-bold tracking-[0.26em] text-[#5c4a3f] uppercase">
               Engagement Celebration
             </p>
@@ -279,8 +275,24 @@ export default function FloralEngagementTemplate({
             <p className="font-cinzel text-[9px] sm:text-[10px] tracking-widest text-[#6e5546] uppercase font-semibold">
               request the honor of your presence
             </p>
+          </div> */}
+
+          {/* Tagline & Host */}
+          <div className=" text-center">
+            <p className="font-cinzel text-[11px] font-bold tracking-[0.26em] text-[#5c4a3f] uppercase">
+              Engagement Celebration
+            </p>
+            <p className="font-cormorant text-sm italic font-semibold text-[#3b312b]">
+
+              {hostName ? `Together with ${hostName},` : 'Together with our families,'}
+            </p>
+            <p className="font-cormorant text-sm italic font-semibold text-[#3b312b]">
+
+              request the pleasure of your company at the engagement of
+            </p>
           </div>
-          
+
+
           {/* Custom Message */}
           {customMessage && (
             <p className="font-cormorant text-[10px] sm:text-[11px] italic font-medium text-[#4a3e37] max-w-[90%] line-clamp-2 leading-tight">
