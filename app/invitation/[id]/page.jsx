@@ -4,6 +4,10 @@ import Guest from '@/models/Guest';
 import FloralEngagementTemplate from '@/components/templates/isFloralTemplate';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import {
+  ENGAGEMENT_BACKGROUND_IMAGE,
+  WEDDING_BACKGROUND_IMAGE,
+} from '@/lib/constants';
 
 export const instant = false;
 
@@ -54,9 +58,9 @@ export async function generateMetadata({ params, searchParams }) {
   // High-resolution preview image for WhatsApp, iMessage, Facebook, Twitter, Telegram
   const previewImage =
     invitation.eventType === 'Engagement' ||
-    ['engagement', 'engagement-floral', 'wedding-floral'].includes(invitation.template)
-      ? 'https://res.cloudinary.com/dliahmplq/image/upload/v1797188664/Pastel_Graduation_Engagement_Invitation_Template_yzqyuh.png'
-      : 'https://res.cloudinary.com/dliahmplq/image/upload/v1797188664/Pastel_Graduation_Engagement_Invitation_Template_yzqyuh.png';
+    invitation.template === 'engagement-floral'
+      ? ENGAGEMENT_BACKGROUND_IMAGE
+      : WEDDING_BACKGROUND_IMAGE;
 
   return {
     title,
